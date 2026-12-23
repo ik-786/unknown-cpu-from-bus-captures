@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="400" rx="14" fill="#ffffff"/>
+
+  <text x="40" y="40" font-size="13" font-weight="600" fill="#57606a" letter-spacing="0.5">AGENT, IN THE CONTAINER</text>
+  <rect x="40" y="58" width="250" height="280" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="58" y="88" font-weight="600">/app/docs/SPEC.md</text>
+    <text x="58" y="108" font-size="12" fill="#57606a">pins, memory map, file formats</text>
+    <text x="58" y="126" font-size="12" fill="#57606a">nothing about the processor</text>
+    <text x="58" y="162" font-weight="600">/app/captures/</text>
+    <text x="58" y="182" font-size="12" fill="#57606a">12 programs as memory images, and</text>
+    <text x="58" y="200" font-size="12" fill="#57606a">every bus cycle they caused</text>
+    <text x="58" y="246" font-weight="600">writes /app/emulator.py</text>
+    <text x="58" y="266" font-size="12" fill="#57606a">memory image in, bus cycles out</text>
+    <text x="58" y="314" font-size="12" fill="#57606a">never sees the 24 hidden programs</text>
+  </g>
+
+  <text x="330" y="40" font-size="13" font-weight="600" fill="#57606a" letter-spacing="0.5">GRADING</text>
+  <rect x="330" y="58" width="250" height="160" rx="10" fill="#ddf4ff" stroke="#54aeff"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="348" y="88" font-weight="600">24 other programs</text>
+    <text x="348" y="110" font-size="12" fill="#57606a">16 random burn-in programs, 8 written</text>
+    <text x="348" y="128" font-size="12" fill="#57606a">by hand: queens, life, CRC, an inter-</text>
+    <text x="348" y="146" font-size="12" fill="#57606a">preter, a filter, a serial receiver ...</text>
+    <text x="348" y="182" font-size="12" fill="#57606a">assembled into memory images; ten of</text>
+    <text x="348" y="200" font-size="12" fill="#57606a">them with interrupts at odd moments</text>
+  </g>
+  <rect x="330" y="266" width="250" height="72" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="348" y="296" font-size="14" font-weight="600" fill="#1f2328">python -I sandbox.py emulator.py</text>
+  <text x="348" y="318" font-size="12" fill="#57606a">reads the case and nothing else</text>
+  <line x1="290" y1="302" x2="324" y2="302" stroke="#8c959f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="455" y1="218" x2="455" y2="260" stroke="#8c959f" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="620" y="58" width="300" height="280" rx="10" fill="#dafbe1" stroke="#4ac26b"/>
+  <g font-size="14" fill="#1f2328">
+    <text x="638" y="88" font-weight="600">the processor itself, clock by clock</text>
+    <text x="638" y="108" font-size="12" fill="#57606a">tests/chip.py makes the right traces</text>
+    <text x="638" y="148" font-size="13" font-weight="600">every line of every trace:</text>
+    <text x="638" y="170" font-size="12">clock, address, data, read or write</text>
+    <text x="638" y="188" font-size="12">about 11,000 lines for each program</text>
+    <text x="638" y="232" font-size="13" font-weight="600">all 24 programs right: reward 1</text>
+    <text x="638" y="252" font-size="13" font-weight="600">anything else: reward 0</text>
+    <text x="638" y="296" font-size="12" fill="#57606a">whatever a hidden program needs can be</text>
+    <text x="638" y="312" font-size="12" fill="#57606a">seen in at least two of the captures</text>
+  </g>
+  <line x1="580" y1="302" x2="614" y2="302" stroke="#8c959f" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M580,120 L614,120" stroke="#8c959f" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="40" y="374" font-size="12" fill="#57606a">Each of the 32 wrong emulators (one property of the processor missed) fails at least one hidden program, and at least one capture shows why.</text>
+</svg>
