@@ -16,14 +16,21 @@ interrupts, and how the two halves of the processor share the bus.
 Its emulator is then run on 24 programs it has never seen. Every bus cycle of every program has to be there,
 in the right clock, with the right address and the right data.
 
-**What an agent made of it.** In one run of a frontier model (Opus 5.6, a fresh session with the documents and the
-captures, nothing else) it had an emulator after 52 minutes that reproduced all twelve captures to the last line,
-and scored 0: 5 of the 24 hidden programs went wrong. The agent had named the reason itself. It had tried its own
-changes on the captures and listed what they left open, and three of those points decided the five programs:
-decimal adjust after a subtraction, a block copy of length zero, and an interrupt during EI. That was a fault of the
-task, not of the agent. The captures have been extended since and show all three (see [Is it fair?](#is-it-fair)),
-six of them now contradict its emulator, and with these three rules corrected it is right in every program. So the
-task can be solved from the captures alone, and exactness is what decides it.
+**What an agent made of it.** A frontier model (Opus 5.6) has tried it twice, each time in a fresh session with the
+documents and the captures and nothing else.
+
+| run | time | captures reproduced | hidden programs | score |
+|---|---|---|---|---|
+| first | 52 minutes | 12 of 12 | 19 of 24 | 0 |
+| second, on the captures as extended since | 83 minutes | 12 of 12 | 24 of 24 | 1 |
+
+After the first run the agent had named the reason for the five failures itself. It had tried its own changes on the
+captures and listed what they left open, and three of those points decided the five programs: decimal adjust after a
+subtraction, a block copy of length zero, and an interrupt during EI. That was a fault of the task, not of the agent,
+so I extended the captures until they showed all three. The list of the second run had one more rule that six hidden
+programs use and no capture showed: a WAIT that finds its interrupt there already. The agent had guessed it right, and
+the captures show it now as well (see [Is it fair?](#is-it-fair)). So the task can be solved from the captures alone,
+by whoever is thorough enough: an emulator that fits all twelve of them and has one rule wrong still scores 0.
 
 ## Why it is hard
 
@@ -82,8 +89,8 @@ A puzzle like this is worth something only if the recordings really hold the ans
 - **Nothing is left open.** Everything about the processor that could as well have been different is an entry in a
   table of [`tests/chip.py`](tests/chip.py): what each operation does to each flag, the clocks of each step, the
   rules of the bus and of the interrupts, the key, the corner cases. The check changes these entries one by one,
-  674 changes in all, and runs the captures again. 670 changes contradict two captures or more, one contradicts
-  one, and three make no difference to anything a program can do. The last entries came from the list of the agent.
+  675 changes in all, and runs the captures again. 671 changes contradict two captures or more, one contradicts
+  one, and three make no difference to anything a program can do. The last entries came from the lists of the agent.
 - **Nothing new is asked.** Every instruction with every addressing mode that a hidden program uses, and every
   branch taken or not taken, occurs in at least two captures.
 - **Two independent models agree.** The processor that makes the traces is simulated clock by clock, both halves
@@ -92,7 +99,7 @@ A puzzle like this is worth something only if the recordings really hold the ans
 
 ## Validation
 
-The reference scores 1, no program scores 0. 32 wrong emulators, each the reference with one edit
+The reference scores 1, no program scores 0. 33 wrong emulators, each the reference with one edit
 ([`validation/wrong_solutions.py`](validation/wrong_solutions.py)), all score 0, and for each of them at least
 one capture shows that it is wrong:
 
@@ -116,7 +123,8 @@ one capture shows that it is wrong:
 | `copy_of_nothing` | 12 of 24: h01 h03 h04 h05 h06 h08 ... | 4 of 12 |
 | `int2_waits_after_ei` | 1 of 24: h24 | 4 of 12 |
 | `division_carry` | 8 of 24: h01 h02 h05 h06 h09 h13 ... | 5 of 12 |
-| `interrupt_right_after_ei` | 10 of 24: h02 h04 h06 h08 h10 h12 ... | 2 of 12 |
+| `interrupt_right_after_ei` | 10 of 24: h02 h04 h06 h08 h10 h12 ... | 4 of 12 |
+| `wait_takes_a_clock` | 6 of 24: h06 h08 h12 h14 h16 h24 | 4 of 12 |
 | `int2_can_be_masked` | 9 of 24: h02 h04 h06 h08 h10 h12 ... | 5 of 12 |
 | `int1_first` | 1 of 24: h24 | 1 of 12 |
 | `copy_to_the_end` | 6 of 24: h02 h04 h06 h10 h12 h16 | 4 of 12 |
