@@ -22,11 +22,12 @@ class Case:
     int1: tuple[int, tuple[int, int]] | None = None  # mean clocks between two pulses, range of their length
     int2: tuple[int, tuple[int, int]] | None = None
     clocks: int = CLOCKS
-    more2: tuple[int, ...] = ()  # clocks of further pulses on INT2
+    more1: tuple[int, ...] = ()  # clocks of further pulses on INT1
+    more2: tuple[int, ...] = ()  # and on INT2
 
     def pulses(self, name: str) -> list[list[int]]:
         given = getattr(self, name)
-        more = [[t, t + 8] for t in self.more2] if name == "int2" else []
+        more = [[t, t + 60] for t in self.more1] if name == "int1" else [[t, t + 8] for t in self.more2]
         if not given:
             return more
         every, length = given

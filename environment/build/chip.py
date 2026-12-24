@@ -57,6 +57,7 @@ RULES = {
     "posted_writes": True,  # the execution unit does not wait for its writes
     "ei_delay": "INT1",  # which interrupts wait for the instruction after EI
     "wait_ends": "taken",  # by an interrupt that is taken, not by one that is masked
+    "wait_least": 0,  # clocks that WAIT takes when the interrupt is there already
     "own_pointer": "loaded",  # what a load leaves in a pointer that it was also to move on
     "word_half_carry": 12,  # the half carry of a word comes out of this bit
     "shift_overflow": "sign xor carry",
@@ -514,6 +515,9 @@ class Chip:
         elif op == 0x36:  # popf
             self.f = yield from self._pop(1)
         elif op == 0x37:  # wait
+            if found := self._interrupt():
+                self.seen.add(("WAIT finds", found))
+                yield from self._wait(self.how["wait_least"])
             while not self._interrupt() and not (self.how["wait_ends"] == "active" and self._line("irq")):
                 if self._line("irq"):
                     self.seen.add("WAIT with INT1 masked")
