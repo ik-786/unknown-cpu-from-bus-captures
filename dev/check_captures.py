@@ -35,6 +35,7 @@ SAME = {
 }
 OTHERS = {"queue": [3, 5], "bus": [1, 3], "slow": [0, 2], "refresh": [95, 97], "refresh_rows": [64, 256], "page": [0x7E],
           "low_first": [False], "posted_writes": [False], "ei_delay": ["", "INT1 INT2"], "wait_ends": ["active"],
+          "wait_least": [1],
           "own_pointer": ["moved on"], "word_half_carry": [4, 8], "daa_after_subtraction": ["low digit", "high digit"],
           "copy_nothing": [1],
           "shift_overflow": ["zero"], "sub_carry": ["not borrow"], "div_carry": ["rest"]}
