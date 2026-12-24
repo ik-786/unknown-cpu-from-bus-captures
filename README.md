@@ -99,7 +99,7 @@ A puzzle like this is worth something only if the recordings really hold the ans
 
 ## Validation
 
-The reference scores 1, no program scores 0. 33 wrong emulators, each the reference with one edit
+The reference scores 1, an empty submission 0. 33 wrong emulators, each the reference with one edit
 ([`validation/wrong_solutions.py`](validation/wrong_solutions.py)), all score 0, and for each of them at least
 one capture shows that it is wrong:
 
